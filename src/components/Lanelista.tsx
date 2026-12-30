@@ -5,7 +5,7 @@ import Card from './Card.tsx'
 import Button from './Button.tsx'
 import { useNavigate } from 'react-router'
 import { useLan } from '../context/LanContext.tsx'
-import { useState } from 'react'
+//import { useState } from 'react'
 
 export default function Lanelista() {
     // Steg 4 · Inga props längre: listan och dispatch kommer från context.
