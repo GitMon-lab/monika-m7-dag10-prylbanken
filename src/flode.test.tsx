@@ -66,6 +66,7 @@ describe('Flöde: låna en pryl från början till slut', () => {
             name: 'Fler dagar: Borrmaskin'
         })
         await user.click(flerDagar)
+        //Klickar på + en gång (nu blir det 2 dagar).
         await user.click(flerDagar)
         expect(screen.getByText('3 dagar')).toBeInTheDocument()
 
