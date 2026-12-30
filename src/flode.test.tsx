@@ -37,14 +37,25 @@ afterEach(() => {
     vi.unstubAllGlobals()
 })
 
+//describe Skapar en mapp/rubrik för att samla ihop tester som hör till samma flöd
 describe('Flöde: låna en pryl från början till slut', () => {
     it('sök fram Borrmaskin, öppna detaljsidan, låna, ändra till 3 dagar, skicka förfrågan och se kvittot', async () => {
+        //it() Startar själva testet och ger det ett namn som förklarar vad vi ska göra. async betyder att vi kommer att använda await (vänta) inne i testet.
+
         const user = userEvent.setup()
+        //skapar en "låtsasanvändare" (user) som kan klicka med musen och skriva på tangentbordet.
         mockaFetchOk(prylar)
+        //Låtsas att servern svarar som den ska och skickar tillbaka listan med prylar.
         renderApp('/')
+        //Startar hela appen i minnet på startsidan
 
         await user.type(await screen.findByLabelText('Sök'), 'Borrmaskin')
         await user.click(screen.getByRole('link', { name: 'Borrmaskin' }))
+
+        //Väntar på att den nya sidan laddas och kollar att det nu finns en <h2>-rubrik (level: 2) med texten "Borrmaskin".
+
+        // Vad man förväntar sig se på skärmen
+        //Väntar på att den nya sidan laddas och kollar att det nu finns en <h2>-rubrik (level: 2) med texten "Borrmaskin".
         expect(
             await screen.findByRole('heading', { level: 2, name: 'Borrmaskin' })
         ).toBeInTheDocument()
